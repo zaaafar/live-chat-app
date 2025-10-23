@@ -1,0 +1,9 @@
+import express from "express";
+import { getRooms, createRoom } from "../controllers/roomController.js";
+import { protect } from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+router.get("/", protect, getRooms);
+router.post("/", protect, createRoom);
+
+export default router;
